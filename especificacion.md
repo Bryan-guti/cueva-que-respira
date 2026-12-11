@@ -28,7 +28,7 @@ cueva-que-respira/
     │   └── registry/                   (registro de entidades, sonidos, items)
     └── resources/
         ├── fabric.mod.json
-        ├── cave_que_respira.mixins.json
+        ├── cave_que_respira.mixins.json  (opcional: solo si se usan mixins)
         ├── assets/cuevaquesrespira/
         │   ├── lang/es_mx.json, en_us.json
         │   ├── sounds.json
@@ -41,6 +41,62 @@ cueva-que-respira/
 ```
 
 Regla: todo nombre de archivo de sonido en minúsculas y con guion bajo.
+
+### 1.1 El archivo que detecta el mod
+
+Minecraft reconoce el mod por **un solo archivo**: `fabric.mod.json`. Es texto, no es Java. Va en `src/main/resources/`.
+
+Contenido mínimo:
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "cuevaquesrespira",
+  "version": "0.1.0",
+  "name": "La Cueva que Respira",
+  "description": "Mod de terror para cuevas.",
+  "authors": ["Bryan"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.cuevaquesrespira.CuevaQueRespira"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21"
+  }
+}
+```
+
+Si falta este archivo, Minecraft no ve el mod. Si el `id` de aquí no es igual al mod id del proyecto, el mod no carga.
+
+### 1.2 El archivo Java que arranca el mod
+
+Solo **una clase** arranca el mod: `CuevaQueRespira.java`, en `src/main/java/net/cuevaquesrespira/`. Las demás clases Java (criaturas, sonidos, reglas) son apoyo: no detectan el mod, solo trabajan.
+
+```java
+package net.cuevaquesrespira;
+
+import net.fabricmc.api.ModInitializer;
+
+public class CuevaQueRespira implements ModInitializer {
+    public static final String MOD_ID = "cuevaquesrespira";
+
+    @Override
+    public void onInitialize() {
+        // Aquí se registran criaturas, sonidos, items y recetas.
+    }
+}
+```
+
+Ese nombre debe ser idéntico al `entrypoints.main` de `fabric.mod.json`.
+
+### 1.3 Qué archivo se instala
+
+El jugador instala **un solo `.jar`**: el resultado de compilar todo el proyecto con Gradle. No se instalan archivos `.java` sueltos.
+
+Para que el mod funcione también hace falta el `.jar` de **Fabric API**, que es otro mod aparte y va en la misma carpeta `mods`.
 
 ---
 
